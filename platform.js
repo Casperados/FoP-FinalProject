@@ -14,7 +14,7 @@ export default class Platform {
   draw() {
     noStroke();
 
-    // 1. Earthy soil base
+    // 1. Earth soil base
     fill("#7f5539");
     rect(this.xPos, this.yPos, this.width, this.height, 8);
 
