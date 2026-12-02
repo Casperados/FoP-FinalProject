@@ -24,6 +24,7 @@ function preload() {
 const player = new Character(x, y); // Create a new character instance
 const startButton = new Button(105, 295, 150, 50); // Create a new button instance - (x, y) klopt nog niet volgens mij
 const platform = new Platform(50, 500, 200, 20); // Create a new platform instance
+
 // Game
 function setup() {
   createCanvas(360, 640);
