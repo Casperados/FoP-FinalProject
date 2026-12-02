@@ -23,8 +23,12 @@ function preload() {
 
 const player = new Character(x, y); // Create a new character instance
 const startButton = new Button(105, 295, 150, 50); // Create a new button instance - (x, y) klopt nog niet volgens mij
-const platform = new Platform(50, 500, 200, 20); // Create a new platform instance
-// Game
+const platforms = [
+  new Platform(80, 520, 200, 20), // Bottom platform (centered)
+  new Platform(30, 380, 140, 20), // Middle-left platform
+  new Platform(190, 240, 140, 20), // Upper-right platform
+];
+
 function setup() {
   createCanvas(360, 640);
 }
@@ -36,7 +40,10 @@ function draw() {
     startButton.draw();
   } else if (currentGameState === gameState.active) {
     player.draw();
-    platform.draw();
+    // Draw every platform in the array
+    for (const p of platforms) {
+      p.draw();
+    }
   }
 }
 
