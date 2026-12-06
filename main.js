@@ -1,7 +1,7 @@
 // Background - variable "backgroundImage"
 let backgroundImage;
-let x = 100;
-let y = 600;
+let x = 162;
+let y = 450;
 import Character from "./character.js";
 import Button from "./button.js";
 import Platform from "./Platform.js";
@@ -36,8 +36,17 @@ function draw() {
   if (currentGameState === gameState.intro) {
     startButton.draw();
   } else if (currentGameState === gameState.active) {
+    const previousBottom = player.y + player.h; // Save feet position before gravity moves the player
+
+    player.fall(); // Apply gravity and left/right steering
+    if (keyIsDown(LEFT_ARROW)) {
+      player.moveLeft();
+    }
+    if (keyIsDown(RIGHT_ARROW)) {
+      player.moveRight();
+    }
+
     player.draw();
-    platform.draw();
   }
 }
 
