@@ -4,6 +4,8 @@ export default class Character {
     this.y = y;
     this.w = 35; // Character width
     this.h = 45; // Character height
+    this.velocityY = 0;
+    this.gravity = 0.4;
   }
 
   draw() {
@@ -25,12 +27,12 @@ export default class Character {
 
     // Ethis.yes
     fill(255);
-    circle(this.x + 76, this.y + 15, 5); //Ethis.ye-left
-    circle(this.x + 84, this.y + 15, 5); //Ethis.ye-right
+    circle(this.x + 76, this.y + 15, 5); //this.y-left
+    circle(this.x + 84, this.y + 15, 5); //this.y-right
 
     fill(0);
-    circle(this.x + 83, this.y + 15, 2); //Ethis.ye-right-pupil
-    circle(this.x + 77, this.y + 15, 2); //Ethis.ye-left-pupil
+    circle(this.x + 83, this.y + 15, 2); //this.y-right-pupil
+    circle(this.x + 77, this.y + 15, 2); //this.y-left-pupil
 
     // Legs
     stroke(0);
@@ -53,10 +55,10 @@ export default class Character {
   } // Is this supposed to be our character?
 
   jump() {
-    this.y -= 20; // Move character up bthis.y 20 pithis.xels
+    this.y -= 20; // Move character up this.y 20 this.x
   }
 
   fall() {
-    this.y += 20; // Move character down bthis.y 20 pithis.xels
+    this.y += 20; // Move character down this.y 20 this.x
   }
 }
