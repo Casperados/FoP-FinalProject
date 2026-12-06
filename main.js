@@ -51,7 +51,7 @@ function draw() {
       player.moveRight();
     }
 
-    // 1. Move platforms down when player climbs above the halfway mark (y < 300)
+    // Move platforms down when player climbs above the halfway mark (y < 300)
     if (player.y < 300) {
       const scrollAmount = 300 - player.y;
       player.y = 300; // Keep player in the middle
@@ -62,13 +62,13 @@ function draw() {
 
         // If platform goes off the bottom of the 640px canvas, reset it to the top
         if (p.yPos > 640) {
-          p.resetToTop(0, 360); // Uses your built-in method & resets p.broken!
+          p.resetToTop(0, 360); // Uses your built-in method & resets p.broken
         }
       }
     }
 
     player.draw();
-    // 2. Draw every platform in the array
+    // Draw every platform in the array
     for (const p of platforms) {
       p.update(); // Moves "moving" platforms side-to-side
       p.draw();
@@ -90,13 +90,13 @@ function draw() {
 
       if (player.isLandingOn(p, previousBottom)) {
         player.y = p.yPos - player.h; // Snap feet cleanly to the top of the platform
-        player.jump(); // Trigger the upward bounce!
+        player.jump(); // Trigger the upward bounce
       }
     }
   }
 }
 
-// This ONLY runs at the exact moment you click your mouse
+//  ONLY runs at the exact moment you click your mouse
 function mouseClicked() {
   if (currentGameState === gameState.intro && startButton.mouseClicked()) {
     currentGameState = gameState.active;
