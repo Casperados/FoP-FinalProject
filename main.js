@@ -24,7 +24,7 @@ function preload() {
 const player = new Character(x, y); // Create a new character instance
 const startButton = new Button(105, 295, 150, 50); // Create a new button instance - (x, y) klopt nog niet volgens mij
 const platforms = [
-  new Platform(80, 520, 140, 20),  // Bottom platform (centered)
+  new Platform(80, 520, 140, 20), // Bottom platform (centered)
   new Platform(30, 395, 140, 20),
   new Platform(190, 270, 140, 20),
   new Platform(60, 145, 140, 20),
@@ -55,6 +55,11 @@ function draw() {
     // Draw every platform in the array
     for (const p of platforms) {
       p.draw();
+
+      if (player.isLandingOn(p, previousBottom)) {
+        player.y = p.yPos - player.h; // Snap feet cleanly to the top of the platform
+        player.jump(); // Trigger the upward bounce!
+      }
     }
   }
 }
