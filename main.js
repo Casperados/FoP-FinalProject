@@ -23,6 +23,7 @@ function preload() {
 
 const player = new Character(x, y); // Create a new character instance
 const startButton = new Button(105, 295, 150, 50); // Create a new button instance - (x, y) klopt nog niet volgens mij
+const retryButton = new Button(105, 360, 150, 50); // Positioned below "Game Over" text
 const platforms = [
   new Platform(80, 520, 140, 20), // Bottom platform (centered)
   new Platform(30, 395, 140, 20),
@@ -90,12 +91,40 @@ function draw() {
     textAlign(CENTER, CENTER);
     textSize(32);
     text("Game Over", width / 2, height / 2);
+
+    retryButton.draw();
   }
+}
+
+function resetGame() {
+  //Reset player position and velocity
+  player.x = 162;
+  player.y = 450;
+
+  //Reset platforms to their starting positions
+  platforms[0].xPos = 80;
+  platforms[0].yPos = 520;
+  platforms[1].xPos = 30;
+  platforms[1].yPos = 395;
+  platforms[2].xPos = 190;
+  platforms[2].yPos = 270;
+  platforms[3].xPos = 60;
+  platforms[3].yPos = 145;
+  platforms[4].xPos = 170;
+  platforms[4].yPos = 20;
+
+  //Switch back to active gameplay
+  currentGameState = gameState.active;
 }
 
 // This ONLY runs at the exact moment you click your mouse
 function mouseClicked() {
   if (currentGameState === gameState.intro && startButton.mouseClicked()) {
     currentGameState = gameState.active;
+  } else if (
+    currentGameState === gameState.lose &&
+    retryButton.mouseClicked()
+  ) {
+    resetGame();
   }
 }
