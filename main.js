@@ -51,6 +51,32 @@ function draw() {
       player.moveRight();
     }
 
+    // 1. Move platforms down when player climbs above the halfway mark (y < 300)
+    if (player.y < 300) {
+      const scrollAmount = 300 - player.y;
+      player.y = 300; // Keep player in the middle
+
+      for (const p of platforms) {
+        p.yPos += scrollAmount; // Push platform down
+
+        // If platform goes off the bottom of the 640px canvas, reset it to the top
+        if (p.yPos > 640) {
+          p.yPos = 0;
+          p.xPos = random(0, 360 - 140); // Random X (assuming xPos is the property name)
+        }
+      }
+    }
+
+    // 2. Draw every platform in the array
+    for (const p of platforms) {
+      p.draw();
+
+      if (player.isLandingOn(p, previousBottom)) {
+        player.y = p.yPos - player.h;
+        player.jump();
+      }
+    }
+
     player.draw();
     // Draw every platform in the array
     for (const p of platforms) {
