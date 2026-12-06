@@ -22,8 +22,8 @@ function preload() {
 }
 
 const player = new Character(x, y); // Create a new character instance
-const startButton = new Button(105, 295, 150, 50); // Create a new button instance - (x, y) klopt nog niet volgens mij
-const retryButton = new Button(105, 360, 150, 50); // Positioned below "Game Over" text
+const startButton = new Button(105, 295, 150, 50, "Start Game"); // Create a new button instance - (x, y) klopt nog niet volgens mij
+const retryButton = new Button(105, 360, 150, 50, "Play Again"); // Positioned below "Game Over" text
 const platforms = [
   new Platform(80, 520, 140, 20), // Bottom platform (centered)
   new Platform(30, 395, 140, 20),
