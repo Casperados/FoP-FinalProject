@@ -51,8 +51,8 @@ function draw() {
       player.moveRight();
     }
 
-    // 1. Move platforms down when player climbs above the halfway mark (y < 300)
     if (player.y < 300) {
+      // Move platforms down when player climbs above the halfway mark (y < 300)
       const scrollAmount = 300 - player.y;
       player.y = 300; // Keep player in the middle
 
@@ -67,8 +67,8 @@ function draw() {
       }
     }
 
-    // 2. Draw every platform in the array
     for (const p of platforms) {
+      //Draw every platform in the array
       p.draw();
 
       if (player.isLandingOn(p, previousBottom)) {
@@ -78,15 +78,18 @@ function draw() {
     }
 
     player.draw();
-    // Draw every platform in the array
-    for (const p of platforms) {
-      p.draw();
 
-      if (player.isLandingOn(p, previousBottom)) {
-        player.y = p.yPos - player.h; // Snap feet cleanly to the top of the platform
-        player.jump(); // Trigger the upward bounce!
-      }
+    if (player.y > height) {
+      // Check if player fell off the bottom of the screen
+
+      currentGameState = gameState.lose;
     }
+  } else if (currentGameState === gameState.lose) {
+    // Draw your end screen here
+    fill(255);
+    textAlign(CENTER, CENTER);
+    textSize(32);
+    text("Game Over", width / 2, height / 2);
   }
 }
 
