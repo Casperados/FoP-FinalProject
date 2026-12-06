@@ -76,24 +76,15 @@ function draw() {
       p.draw();
 
       if (!p.broken && player.isLandingOn(p, previousBottom)) {
+        player.y = p.yPos - player.h;
+        player.jump(); // Makes character bounce in all platforms
+
         if (p.type === "breakable") {
-          p.broken = true; // Breaks without bouncing
-        } else {
-          player.y = p.yPos - player.h;
-          player.jump();
+          p.broken = true; // Then break it right after jumping!
         }
       }
     }
 
-    
-    // Draw every platform in the array
-    for (const p of platforms) {
-      p.draw();
-
-      if (player.isLandingOn(p, previousBottom)) {
-        player.y = p.yPos - player.h; // Snap feet cleanly to the top of the platform
-        player.jump(); // Trigger the upward bounce
-      }
     player.draw();
 
     if (player.y > height) {
@@ -126,6 +117,7 @@ function resetGame() {
   platforms[2].yPos = 270;
   platforms[3].xPos = 60;
   platforms[3].yPos = 145;
+  platforms[3].broken = false;
   platforms[4].xPos = 170;
   platforms[4].yPos = 20;
 
