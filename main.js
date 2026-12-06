@@ -23,9 +23,14 @@ function preload() {
 
 const player = new Character(x, y); // Create a new character instance
 const startButton = new Button(105, 295, 150, 50); // Create a new button instance - (x, y) klopt nog niet volgens mij
-const platform = new Platform(50, 500, 200, 20); // Create a new platform instance
+const platforms = [
+  new Platform(80, 520, 140, 20),  // Bottom platform (centered)
+  new Platform(30, 395, 140, 20),
+  new Platform(190, 270, 140, 20),
+  new Platform(60, 145, 140, 20),
+  new Platform(170, 20, 140, 20),
+];
 
-// Game
 function setup() {
   createCanvas(360, 640);
 }
@@ -47,6 +52,10 @@ function draw() {
     }
 
     player.draw();
+    // Draw every platform in the array
+    for (const p of platforms) {
+      p.draw();
+    }
   }
 }
 
