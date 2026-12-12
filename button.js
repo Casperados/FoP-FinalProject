@@ -2,8 +2,8 @@ export default class Button {
   constructor(x, y, width, height, label) {
     this.x = x;
     this.y = y;
-    this.w = width; // Character width
-    this.h = height; // Character height
+    this.w = width; 
+    this.h = height; 
     this.label = label;
   }
 
@@ -19,7 +19,7 @@ export default class Button {
     fill("#f4f1de");
     textFont("Georgia");
     textSize(20);
-    textAlign(CENTER, CENTER); // Centers the text both horizontally and vertically
+    textAlign(CENTER, CENTER); 
     text(this.label, this.x + this.w / 2, this.y + this.h / 2);
   }
 
