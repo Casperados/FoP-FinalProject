@@ -2,8 +2,8 @@ export default class Character {
   constructor(x, y) {
     this.x = x;
     this.y = y;
-    this.w = 35; // Character width
-    this.h = 45; // Character height
+    this.w = 35;
+    this.h = 45;
     this.velocityY = 0;
     this.gravity = 0.4;
   }
@@ -52,10 +52,10 @@ export default class Character {
     vertex(this.x + 27, this.y + 34); // Knee
     vertex(this.x + 23, this.y + 40); // End
     endShape();
-  } // Is this supposed to be our character?
+  }
 
   jump() {
-    this.velocityY = -12; //Makes the character jump automatically
+    this.velocityY = -12;
   }
 
   fall() {
@@ -71,14 +71,13 @@ export default class Character {
     this.x += 5;
   }
 
-  // Checks if feet hit the top of a platform while falling downward
   isLandingOn(platform, previousBottom) {
     const bottom = this.y + this.h;
     return (
-      this.velocityY > 0 && // Only trigger when falling down, not jumping up
-      previousBottom <= platform.yPos && // Feet were above platform last frame
-      bottom >= platform.yPos && // Feet reached or passed platform top this frame
-      this.x + this.w >= platform.xPos && // Horizontally overlapping
+      this.velocityY > 0 &&
+      previousBottom <= platform.yPos &&
+      bottom >= platform.yPos &&
+      this.x + this.w >= platform.xPos &&
       this.x <= platform.xPos + platform.width
     );
   }

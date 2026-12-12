@@ -1,4 +1,3 @@
-// Background - variable "backgroundImage"
 let backgroundImage;
 let x = 162;
 let y = 450;
@@ -6,7 +5,6 @@ import Character from "./character.js";
 import Button from "./button.js";
 import Platform from "./Platform.js";
 
-// Overview of States available for Game
 const gameState = {
   win: "gameWon",
   lose: "gameLose",
@@ -14,18 +12,17 @@ const gameState = {
   active: "gameActive",
 };
 
-//  Sets the current gameState, "intro" means "gameIntro"
 let currentGameState = gameState.intro;
 
 function preload() {
   backgroundImage = loadImage("assets/game_background.jpg");
 }
 
-const player = new Character(x, y); // Create a new character instance
-const startButton = new Button(105, 295, 150, 50, "Start Game"); // Create a new button instance - (x, y) klopt nog niet volgens mij
-const retryButton = new Button(105, 360, 150, 50, "Play Again"); // Positioned below "Game Over" text
+const player = new Character(x, y);
+const startButton = new Button(105, 295, 150, 50, "Start Game");
+const retryButton = new Button(105, 360, 150, 50, "Play Again");
 const platforms = [
-  new Platform(80, 520, 140, 20, "normal"), // Bottom platform (safe!)
+  new Platform(80, 520, 140, 20, "normal"),
   new Platform(30, 395, 140, 20, "normal"),
   new Platform(190, 270, 140, 20, "moving"),
   new Platform(60, 145, 140, 20, "breakable"),
@@ -42,9 +39,9 @@ function draw() {
   if (currentGameState === gameState.intro) {
     startButton.draw();
   } else if (currentGameState === gameState.active) {
-    let previousBottom = player.y + player.h; // Save feet position before gravity moves the player
+    let previousBottom = player.y + player.h;
 
-    player.fall(); // Apply gravity and left/right steering
+    player.fall();
     if (keyIsDown(LEFT_ARROW)) {
       player.moveLeft();
     }
@@ -52,35 +49,31 @@ function draw() {
       player.moveRight();
     }
 
-    // Move platforms down when player climbs above the halfway mark (y < 300)
     if (player.y < 300) {
-      // Move platforms down when player climbs above the halfway mark (y < 300)
       const scrollAmount = 300 - player.y;
-      player.y = 300; // Keep player in the middle
-      previousBottom += scrollAmount; // Keeps collision accurate while scrolling
+      player.y = 300;
+      previousBottom += scrollAmount;
 
       for (const p of platforms) {
-        p.yPos += scrollAmount; // Push platform down
+        p.yPos += scrollAmount;
 
-        // If platform goes off the bottom of the 640px canvas, reset it to the top
         if (p.yPos > 640) {
-          p.resetToTop(0, 360); // Uses your built-in method & resets p.broken
+          p.resetToTop(0, 360);
         }
       }
     }
 
     player.draw();
-    // Draw every platform in the array
     for (const p of platforms) {
-      p.update(); // Moves "moving" platforms side-to-side
+      p.update();
       p.draw();
 
       if (!p.broken && player.isLandingOn(p, previousBottom)) {
         player.y = p.yPos - player.h;
-        player.jump(); // Makes character bounce in all platforms
+        player.jump();
 
         if (p.type === "breakable") {
-          p.broken = true; // Then break it right after jumping!
+          p.broken = true;
         }
       }
     }
@@ -88,12 +81,9 @@ function draw() {
     player.draw();
 
     if (player.y > height) {
-      // Check if player fell off the bottom of the screen
-
       currentGameState = gameState.lose;
     }
   } else if (currentGameState === gameState.lose) {
-    // Draw your end screen here
     fill(255);
     textAlign(CENTER, CENTER);
     textSize(32);
@@ -104,11 +94,9 @@ function draw() {
 }
 
 function resetGame() {
-  //Reset player position and velocity
   player.x = 162;
   player.y = 450;
 
-  //Reset platforms to their starting positions
   platforms[0].xPos = 80;
   platforms[0].yPos = 520;
   platforms[1].xPos = 30;
@@ -121,11 +109,9 @@ function resetGame() {
   platforms[4].xPos = 170;
   platforms[4].yPos = 20;
 
-  //Switch back to active gameplay
   currentGameState = gameState.active;
 }
 
-// This ONLY runs at the exact moment you click your mouse
 function mouseClicked() {
   if (currentGameState === gameState.intro && startButton.mouseClicked()) {
     currentGameState = gameState.active;
